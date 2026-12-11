@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Clients & communication",
+    "items": [
+      {
+        "path": "/services/admissions-inquiry-support",
+        "title": "Admissions inquiry support",
+        "image": "/refresh-20261113/service7.webp"
+      },
+      {
+        "path": "/services/education-communication-automation",
+        "title": "Education Communication Workflow",
+        "image": "/service-photos/education-communication-automation.webp"
+      },
+      {
+        "path": "/services/family-learner-communication",
+        "title": "Family and learner communication",
+        "image": "/refresh-20261113/service4.webp"
+      }
+    ]
+  },
+  {
+    "name": "Projects & operations",
+    "items": [
+      {
+        "path": "/services/course-administration",
+        "title": "Course administration",
+        "image": "/refresh-20261113/service2.webp"
+      },
+      {
+        "path": "/services/faculty-coordination-support",
+        "title": "Faculty coordination support",
+        "image": "/refresh-20261113/service8.webp"
+      },
+      {
+        "path": "/services/resource-library-support",
+        "title": "Resource library support",
+        "image": "/refresh-20261113/service5.webp"
+      },
+      {
+        "path": "/services/virtual-front-desk",
+        "title": "Virtual Front Desk Services",
+        "image": "/service-photos/virtual-front-desk.webp"
+      }
+    ]
+  },
+  {
+    "name": "Systems & delivery",
+    "items": [
+      {
+        "path": "/services/education-admin-automation",
+        "title": "Education Administrative Task Automation",
+        "image": "/service-photos/education-admin-automation.webp"
+      }
+    ]
+  },
+  {
+    "name": "Records & reporting",
+    "items": [
+      {
+        "path": "/services/education-compliance-support",
+        "title": "Compliance Documentation Support",
+        "image": "/service-photos/education-compliance-support.webp"
+      },
+      {
+        "path": "/services/learner-enrollment-monitoring",
+        "title": "Enrollment Tracking",
+        "image": "/service-photos/learner-enrollment-monitoring.webp"
+      },
+      {
+        "path": "/services/learner-records",
+        "title": "Learner records support",
+        "image": "/refresh-20261113/service1.webp"
+      },
+      {
+        "path": "/services/reporting-preparation",
+        "title": "Reporting preparation",
+        "image": "/refresh-20261113/service6.webp"
+      }
+    ]
+  },
+  {
+    "name": "Scheduling & follow-up",
+    "items": [
+      {
+        "path": "/services/education-event-planning",
+        "title": "Education Event Planning Support",
+        "image": "/service-photos/education-event-planning.webp"
+      },
+      {
+        "path": "/services/scheduling-support",
+        "title": "Education scheduling support",
+        "image": "/refresh-20261113/service3.webp"
+      }
+    ]
+  }
+]
