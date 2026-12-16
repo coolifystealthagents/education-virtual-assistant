@@ -26,5 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     data-website-id="dc_uqnss90xbktgwq"
     data-domain="educationvirtualassistant.com"
     strategy="afterInteractive"
-  /></body></html>;
+  /><Reader17 /></body></html>;
 }
+
+import Reader17 from "./Reader17";
