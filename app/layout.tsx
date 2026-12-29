@@ -9,6 +9,7 @@ import './editorial.css';
 import './experience.css';
 
 import "./site-chrome-fixes.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
