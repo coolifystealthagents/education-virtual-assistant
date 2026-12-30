@@ -7,6 +7,30 @@ import { blogPosts, blogBySlug } from '@/lib/content';
 import { editorialHeroImage, formatEditorialDate, headingId } from '@/lib/editorial';
 import { site } from '@/lib/site';
 
+function renderInline(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return part;
+    const [, label, href] = match;
+    return href.startsWith('/')
+      ? <Link key={index} href={href}>{label}</Link>
+      : <a key={index} href={href} rel="noopener noreferrer">{label}</a>;
+  });
+}
+
+function CtaBanner({ id, placement }: { id: string; placement: string }) {
+  return (
+    <section className={`cta-banner cta-banner-${placement}`} aria-label="Consultation offer" data-article-banner>
+      <div>
+        <p className="eyebrow">Practical next step</p>
+        <h2>Need a hand with course content?</h2>
+        <p>We can help organize lesson files, check handoffs, and keep your library ready for the LMS.</p>
+      </div>
+      <Link id={id} className="button primary owner-sheet-banner-button" data-banner-cta href="/contact-us">Book a free consultation</Link>
+    </section>
+  );
+}
+
 export function generateStaticParams() {
   return blogPosts.map(({ slug }) => ({ slug }));
 }
@@ -48,7 +72,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const tocItems = [
     ...sectionItems.map(({ id, label }) => ({ id, label })),
     { id: 'common-questions', label: 'Common questions' },
-    { id: 'source-note', label: 'Source note' },
     { id: 'get-support', label: 'Get support' }
   ];
 
@@ -75,29 +98,35 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <div className="editorial-shell">
         <MobileToc items={tocItems} />
-        <article className="editorial-prose">
+        <article className="editorial-prose" data-article-body>
+          <CtaBanner id="cta-blog-top-bookcall" placement="top" />
           {sectionItems.map(({ id, label, section, index }) => (
-            <section id={id} key={id}>
-              <h2>{label}</h2>
-              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
-              {index === 1 && <p className="inline-route">See how the <Link href={post.internalService}>related specialist service</Link> can support this operating lane while your team retains accountable decisions.</p>}
-              {index === 3 && <p className="inline-route">Continue with <Link href={post.internalSibling}>this related education workflow guide</Link>.</p>}
+            <section key={id}>
+              <h2 id={id}>{label}</h2>
+              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{renderInline(paragraph)}</p>)}
+              {section.items ? <ul className="decision-checklist">{section.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}</ul> : null}
+              {section.paragraphsAfter?.map((paragraph, paragraphIndex) => <p key={`after-${paragraphIndex}`}>{renderInline(paragraph)}</p>)}
+              {index === 1 && <CtaBanner id="cta-blog-middle-bookcall" placement="middle" />}
             </section>
           ))}
-          <section id="common-questions">
-            <h2>Common questions</h2>
-            {post.faq.map((item) => <div className="answer" key={item.q}><h3>{item.q}</h3><p>{item.a}</p></div>)}
+          <section>
+            <h2 id="common-questions">Common questions</h2>
+            {post.faq.map((item) => <div className="answer" key={item.q}><h3>{item.q}</h3><p>{renderInline(item.a)}</p></div>)}
           </section>
           <section id="source-note" className="source-module">
-            <h2>Source note</h2>
+            <h2>References</h2>
+            <ol className="reference-list">
+              {(post.references?.length ? post.references : [post.source]).map((reference) => (
+                <li key={reference.url}><a href={reference.url} rel="noopener noreferrer">{reference.label}</a></li>
+              ))}
+            </ol>
             <p>This guide uses public guidance as context for workflow design. It is not legal, regulatory, or instructional advice.</p>
-            <p><a href={post.source.url} rel="noopener noreferrer">Review {post.source.label}</a>.</p>
           </section>
-          <section id="get-support" className="support-module">
+          <section className="support-module" data-article-banner>
             <p className="eyebrow">Practical next step</p>
-            <h2>Shape one controlled support workflow</h2>
+            <h2 id="get-support">Shape one controlled support workflow</h2>
             <p>Bring the recurring task that consumes the most attention. We can help define its inputs, decision boundary, handoff, and review points.</p>
-            <Link id="cta-blog-final-bookcall" className="button primary" href="/contact-us">Book a free consultation</Link>
+            <Link id="cta-blog-final-bookcall" className="button primary owner-sheet-banner-button" data-banner-cta href="/contact-us">Book a free consultation</Link>
           </section>
         </article>
 
@@ -107,11 +136,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="eyebrow">About this guide</p>
             <dl><div><dt>Topic</dt><dd>{post.category}</dd></div><div><dt>Updated</dt><dd><time dateTime={post.publishedAt}>{formatEditorialDate(post.publishedAt)}</time></dd></div><div><dt>Source</dt><dd><a href={post.source.url} rel="noopener noreferrer">{post.source.label}</a></dd></div></dl>
           </section>
-          <section className="sidebar-module">
-            <h2>Related guides</h2>
-            <ul>{related.map((item) => <li key={item.slug}><Link href={`/blog/${item.slug}`}>{item.title}</Link></li>)}</ul>
-          </section>
+          {related.length > 0 && (
+            <section className="sidebar-module">
+              <h2>Related guides</h2>
+              <ul>{related.map((item) => <li key={item.slug}><Link href={`/blog/${item.slug}`}>{item.title}</Link></li>)}</ul>
+            </section>
+          )}
           <Link className="sidebar-action" href={post.internalService}>Explore the related service</Link>
+          <Link className="sidebar-action owner-sidebar-cta" href="/contact-us">Book a free consultation</Link>
         </aside>
       </div>
     </main>

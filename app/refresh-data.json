@@ -524,7 +524,16 @@
       "position": "50% 50%"
     }
   ],
-  "blog": [],
+  "blog": [
+    {
+      "slug": "learning-content-management-system",
+      "title": "Learning Content Management System",
+      "description": "Explore how learning content management systems streamline course content delivery and support education program administrators.",
+      "category": "Learning technology",
+      "date": "2026-12-29",
+      "image": "/thumbnails/december-18/educationvirtualassistant-learning-content-management-system.png"
+    }
+  ],
   "research": [],
   "photos": {
     "home": {

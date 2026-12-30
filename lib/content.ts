@@ -1,8 +1,9 @@
 import { site } from './site';
 import type { BlogPost, ResearchPost } from './types';
+import { december18BlogPosts } from './december18-blog';
 
 // Previous editorial content remains recoverable in Git history.
-export const blogPosts: BlogPost[] = [];
+export const blogPosts: BlogPost[] = [...december18BlogPosts];
 export const researchPosts: ResearchPost[] = [];
 
 export const nav = [
