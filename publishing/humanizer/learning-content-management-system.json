@@ -1,0 +1,42 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/learning-content-management-system.before.md",
+  "before_sha256": "e3101c8c8917342747228537f483b35d51b0bfcca442d31b7167687f9410ce18",
+  "audit_path": "publishing/humanizer/learning-content-management-system.audit.md",
+  "final_sha256": "8b760fb1a6ccad2e9572e8904869490d718a9196972a88c98d992fad8662ba1e",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Learning Content Management System",
+    "What is a Learning Content Management System?",
+    "Key Features of Effective Learning Content Management Systems",
+    "How to Choose the Right System for Your Education Program",
+    "Integrating Content Management with Learning Management Systems",
+    "Common questions",
+    "Is an LCMS the same as an LMS?",
+    "Do I need both?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true,
+  "release_evidence_revision": {
+    "previous_sha256": "c7b2ef6460fe805aac62cc1bd2e26b3887318bf9322694b7fd5b57f7b3b11f3a",
+    "pre_edit_sha256": "8b760fb1a6ccad2e9572e8904869490d718a9196972a88c98d992fad8662ba1e",
+    "reason": "Release prerequisite reported a stale Humanizer review after the service link was made site-relative. Re-ran humanize, audit and final_fix on the exact final article; no additional prose changes were required because the earlier pass had already removed the tells and the only intervening edit changed the link target from an absolute to a relative URL. Regenerated final_sha256 for the exact final source.",
+    "facts_preserved": true,
+    "links_preserved": true,
+    "sections_reviewed": 9,
+    "metrics": {
+      "words": 601,
+      "sentences": 71,
+      "average_sentence_words": 8.46,
+      "estimated_grade": 3.71,
+      "long_sentences": 0
+    }
+  }
+}

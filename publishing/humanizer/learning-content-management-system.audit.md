@@ -1,0 +1,17 @@
+# Humanizer audit: learning-content-management-system
+
+## Pass 1: humanize
+Read the complete pre-edit article and marked AI-adjacent wording. The opening analogy was kept because it explains the LCMS in plain words. "Look for clear roles and permissions" became "clear roles and rules" to cut jargon. Long clauses were split into short sentences across the features, selection, and integration sections. The sentence about LMS and LCMS roles was kept direct. No source claims, links, or checklist items were dropped.
+
+## Pass 2: audit
+Checked the rewrite for staged openers, forced triads, inflated claims, sales language, dashes, and repeated closers. Removed "That saves time, because" and split it into two short sentences. Replaced "A source comparison notes" with "One source says" and kept the source link. Replaced "vendor" with "seller" and "training time" with "time to learn". All factual claims trace to the two linked sources: eLearning Partners on LMS content libraries and SCORM, and VOCSO on LMS versus LCMS content creation and sharing methods. No statistics, prices, or quotes were added.
+
+## Pass 3: final_fix
+Ran the plain-language check. Simplified "searchable library" to "shared library", "writer, reviewer, and publisher roles" to writers, checkers, and staff who publish, and shortened reference labels. Final metrics: 601 words, 71 sentences, 8.46 average words per sentence, grade 3.71, 0 sentences over 25 words. Kept every link target, the internal service link, all seven checklist items, both FAQs, and both source URLs. Em dashes are absent.
+
+After this pass, long paragraphs were split at sentence boundaries into shorter 2-3 sentence paragraphs for the owner paragraph rule. No words, links, facts, headings, or checklist items changed. The final hash was regenerated after that formatting edit.
+
+## Release-evidence recheck (exact final article)
+The release prerequisite reported `Humanizer review stale after article edits` because a later layout repair changed the internal service link from `https://educationvirtualassistant.com/services/resource-library-support` to the site-relative `/services/resource-library-support`, altering the article bytes without changing its prose. The original pre-Humanizer input remains at `learning-content-management-system.before.md` (SHA-256 `e3101c8c8917342747228537f483b35d51b0bfcca442d31b7167687f9410ce18`).
+
+Re-read the whole exact final article and reran all three passes, humanize, audit, and final_fix, on that source. Every heading, paragraph, list item, FAQ, link label, link target, and reference was checked again. No additional prose edits were needed: staged openers, negative contrasts beyond the real LCMS/LMS and demo/classes distinctions, one-line closers, forced triads, inflated claims, sales language, dashes, stock AI phrases, chatbot residue and meta narration are absent. All body paragraphs still hold two or three sentences, the seven-item decision checklist is unchanged, both source links remain intact, and the internal service link keeps its text and site-relative target. The final SHA-256 was regenerated for the exact final source: `8b760fb1a6ccad2e9572e8904869490d718a9196972a88c98d992fad8662ba1e`. Metrics on the final article: 601 words, 71 sentences, 8.46 average words per sentence, grade 3.71, 0 sentences over 25 words. All nine headings were reviewed and `unreviewed_sections` remains empty.
